@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:4000}
+
+spring:
+  application:
+    name: inventory-mini-system-backend
+  profiles:
+    active: dev
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/inventory_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+        hibernate:
+          dialect: org.hibernate.dialect.PostgreSQLDialect
+          jdbc:
+            batch_size: 20
+            fetch_size: 50
+          order_inserts: true
+          order_updates: true
+          generate_statistics: false
+          show_sql: true
+          format_sql: true
+          use_sql_comments: true
